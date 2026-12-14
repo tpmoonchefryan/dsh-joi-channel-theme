@@ -130,7 +130,7 @@ Joi가 한 장의 다이컷 스티커에 나란히: 엔진과 그녀, 어느 쪽
 
 | 전제 | 이유 | 확인 |
 | --- | --- | --- |
-| **Node.js** `^22.19` 또는 `>=24` | DeepSeek Harness의 실행 기반 | `node -v` |
+| **Node.js** `^24.22.3` 또는 `>=26.13.1` | DeepSeek Harness의 실행 기반 | `node -v` |
 | **pnpm** | `dsh plugin`은 사실상 pnpm 포워더. 없으면 `pnpm not found on PATH` | `pnpm -v` |
 
 pnpm이 없다면 먼저 설치하세요(둘 중 하나):

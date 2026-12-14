@@ -120,7 +120,7 @@ die-cut 贴纸里：引擎和她，一个都不能少。合照随衣装一起换
 
 | 前提 | 为什么 | 检查 |
 | --- | --- | --- |
-| **Node.js** `^22.19` 或 `>=24` | DeepSeek Harness 的运行底座 | `node -v` |
+| **Node.js** `^24.22.3` 或 `>=26.13.1` | DeepSeek Harness 的运行底座 | `node -v` |
 | **pnpm** | `dsh plugin` 本质是 pnpm 的转发器，缺了会报 `pnpm not found on PATH` | `pnpm -v` |
 
 没有 pnpm 就先装一个（任选其一）：
@@ -273,7 +273,7 @@ npm 包已带构建产物，不需要任何构建授权。
 | 令牌覆盖 | 每套衣装 19 级中性色阶 + 44 条语义映射 + 9 项代码高亮，浅深双值 |
 | 角色资产 | 轴伊 2×2 ×2 套 · 轴芯 2×2 · 鲸鱼娘趴/站 · 小鲸鱼 1×3 |
 | 内联素材 | 10 件 WebP data URI，共 2.4 MB，零外链（CSP 友好） |
-| 兼容 | DeepSeek Harness web `0.1.7-rc.1` 及 `0.2.0-rc.1`（设置段走宿主 `Config` + 客户端 `ctx.configForms`；peer 声明已覆盖 `0.2.0-rc.1` 的启动版本门禁；含 `0.1.1-rc.2` 品牌区四层拆分与 `0.1.2-alpha` 模块表兼容） |
+| 兼容 | DeepSeek Harness web `0.1.7-rc.1` 至 `0.3.0-rc.2`（设置段走宿主 `Config` + 客户端 `ctx.configForms`；peer 声明覆盖 `0.1.7`、`0.2.x` 与 `0.3.x` 的启动版本门禁；含 `0.1.1-rc.2` 品牌区四层拆分与 `0.1.2-alpha` 模块表兼容） |
 | 深入阅读 | [开发与设计文档](./docs/DEVELOPMENT.md) |
 
 <details>

@@ -116,7 +116,7 @@ const NATIVE = {
    */
   cube: {
     boxSizing: 'border-box',
-    flex: '1 1 180px',
+    minWidth: 0,
     display: 'flex',
     borderWidth: 1,
     borderStyle: 'solid',
@@ -128,8 +128,18 @@ const NATIVE = {
     color: 'var(--dsw-alias-label-primary)',
     cursor: 'pointer',
   },
-  /** `.cubeRow`：等高、间距 8、窄了换行。 */
-  cubeRow: { display: 'flex', alignItems: 'stretch', gap: 8, flexWrap: 'wrap' },
+  /**
+   * `.cubeRow`：三列等分、间距 8；行宽不足 360px 时整体改为单列（宿主 0.3.0
+   * 用容器查询 `max-width: 359px` 做同一件事）。内联样式写不了容器查询，所以用
+   * auto-fit：轨道下限在宽行里是三分之一（减 1px 防亚像素把第三列挤下去），
+   * 窄行里被 `(360px - 100%) * 999` 顶到 100%，于是只有「三列」与「单列」两态，
+   * 不会出现 flex 换行那种 2+1。
+   */
+  cubeRow: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(clamp(calc((100% - 16px) / 3 - 1px), (360px - 100%) * 999, 100%), 1fr))',
+    gap: 8,
+  },
 } as const
 
 /**

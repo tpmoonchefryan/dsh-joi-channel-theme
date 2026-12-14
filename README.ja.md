@@ -130,7 +130,7 @@ Joi は中国の動画プラットフォーム・ビリビリで活動する VTu
 
 | 前提 | 理由 | 確認 |
 | --- | --- | --- |
-| **Node.js** `^22.19` または `>=24` | DeepSeek Harness の実行基盤 | `node -v` |
+| **Node.js** `^24.22.3` または `>=26.13.1` | DeepSeek Harness の実行基盤 | `node -v` |
 | **pnpm** | `dsh plugin` は実体が pnpm のフォワーダー。無いと `pnpm not found on PATH` | `pnpm -v` |
 
 pnpm が無ければ先に入れてください（どちらでも可）：

@@ -132,7 +132,7 @@ gains a ground-colored outline — readability always outranks cuteness.
 
 | Requirement | Why | Check |
 | --- | --- | --- |
-| **Node.js** `^22.19` or `>=24` | What DeepSeek Harness runs on | `node -v` |
+| **Node.js** `^24.22.3` or `>=26.13.1` | What DeepSeek Harness runs on | `node -v` |
 | **pnpm** | `dsh plugin` is a pnpm forwarder; without it you get `pnpm not found on PATH` | `pnpm -v` |
 
 If pnpm is missing, install it (either works):
@@ -297,7 +297,7 @@ asserts all four quadrants against the same baseline (283 checks must pass).
 | Token overlay | per suit: 19-step neutral ramp + 44 semantic aliases + 9 syntax tokens, light & dark |
 | Character assets | Joi 2×2 ×2 suits · Zhouxin 2×2 · Whale Musume lying/standing · mini whales 1×3 |
 | Inlined assets | 10 WebP data URIs, 2.4 MB total, zero external requests (CSP-friendly) |
-| Compatibility | DeepSeek Harness web `0.1.7-rc.1` and `0.2.0-rc.1` (settings ride the Host `Config` schema plus the client `ctx.configForms` service; the declared DSH peer range covers the `0.2.0-rc.1` startup gate; incl. the `0.1.1-rc.2` four-layer brand split and `0.1.2-alpha` module-table compatibility) |
+| Compatibility | DeepSeek Harness web `0.1.7-rc.1` through `0.3.0-rc.2` (settings ride the Host `Config` schema plus the client `ctx.configForms` service; the declared DSH peer range covers the `0.1.7`, `0.2.x`, and `0.3.x` startup gates; incl. the `0.1.1-rc.2` four-layer brand split and `0.1.2-alpha` module-table compatibility) |
 | Deep dive | [Development doc](./docs/DEVELOPMENT.md) |
 
 <details>

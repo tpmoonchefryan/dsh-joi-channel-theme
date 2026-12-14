@@ -137,7 +137,7 @@ la mignonnerie.
 
 | Prérequis | Pourquoi | Vérifier |
 | --- | --- | --- |
-| **Node.js** `^22.19` ou `>=24` | Le socle d'exécution de DeepSeek Harness | `node -v` |
+| **Node.js** `^24.22.3` ou `>=26.13.1` | Le socle d'exécution de DeepSeek Harness | `node -v` |
 | **pnpm** | `dsh plugin` n'est qu'un relais vers pnpm ; sans lui : `pnpm not found on PATH` | `pnpm -v` |
 
 Si pnpm manque, installez-le (au choix) :
