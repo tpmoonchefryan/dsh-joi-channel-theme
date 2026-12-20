@@ -50,7 +50,7 @@ export const SELECTORS = {
    * 用 `[data-phase]` 这个未哈希语义钩子而不是类名：它是 ConversationRoot
    * 状态机（hero / active / settling）的对外属性，比 hash 稳。
    * hero 期的 isolation 是宿主像素鲸画布的绘制边界，不能覆盖掉；fixed 立绘
-   * 在新会话页放进该根内，与 composer 在同一层叠上下文。
+   * 与 absolute 鲸鱼娘/标语在新会话页一并放进该根内，与 composer 在同一层叠上下文。
    */
   isolatedRoot: '[data-phase][class*=root]',
   /** 输入区里那张可见卡片（780px，水平居中）。app 自带的未哈希钩子。 */
@@ -131,9 +131,10 @@ function structuralFixes(): string {
   return `
 /* ① composer 必须压在立绘之上，模型选择器和推理强度也要完整可见、可点。
       0.2.x 的 hero 根用 isolation:isolate 包住宿主像素鲸画布；保留这个上下文，
-      否则 z-index:-1 的画布会落到不透明背景后面。Surfaces 把 fixed 立绘放进
-      同一 hero 根（旧宿主无此根时仍挂 body），所以它与 composer 的 z-index
-      在同一上下文比较。立绘仍为 z-index:0，输入栈为 5。
+      否则 z-index:-1 的画布会落到不透明背景后面。Surfaces 把立绘、鲸鱼娘、
+      标语一并放进同一 hero 根（旧宿主无此根时仍挂 body），所以它们与 composer
+      的 z-index 在同一上下文比较。立绘/鲸鱼娘仍为 z-index:0，输入栈为 5；
+      标语为 1，避免进入根后反过来压过输入栈里的菜单与浮层。
       立绘 pointer-events:none，空白处点击继续落到原生鲸鱼热区；不要用负层级。 */
 ${SELECTORS.composerStack},
 [class*=heroWorkspaceRow],

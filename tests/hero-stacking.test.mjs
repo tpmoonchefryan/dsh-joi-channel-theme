@@ -109,6 +109,7 @@ class DocumentStub {
     this.mode = 'hero'
     const root = new ElementStub('div')
     root.className = `test_conversation_root_${name}`
+    root.rect = { left: 240, right: 1280, top: 0, bottom: 800, width: 1040, height: 800 }
     if (isolated) root.setAttribute('data-phase', 'hero')
     const stack = new ElementStub('div')
     stack.className = 'test_composerStack test_composerHero test_heroStack'
@@ -226,7 +227,7 @@ function installBrowserGlobals() {
   return restore
 }
 
-test('fixed portrait follows hero root replacements and stays owned across navigation and costume changes', () => {
+test('hero decorations follow hero root replacements and stay owned across navigation and costume changes', () => {
   const restore = installBrowserGlobals()
   const document = restore.document
   const firstRoot = document.showHero('first')
@@ -235,10 +236,23 @@ test('fixed portrait follows hero root replacements and stays owned across navig
   try {
     restore.flushFrames()
     const portrait = document.getElementById('joi-theme-portrait')
+    const whale = document.getElementById('joi-theme-whale')
+    const tagline = document.getElementById('joi-theme-tagline')
     assert.ok(portrait)
+    assert.ok(whale)
+    assert.ok(tagline)
     assert.equal(portrait.parentElement, firstRoot)
+    assert.equal(whale.parentElement, firstRoot)
+    assert.equal(tagline.parentElement, firstRoot)
     assert.equal(portrait.style.display, 'block')
     assert.equal(portrait.style.width, '540px')
+    assert.equal(whale.style.display, 'block')
+    assert.equal(whale.style.left, '288px')
+    assert.equal(whale.style.top, '138px')
+    assert.equal(tagline.style.display, 'block')
+    assert.equal(tagline.style.left, '0px')
+    assert.equal(tagline.style.top, '626px')
+    assert.match(tagline.style.cssText, /z-index:1(?:;|$)/)
 
     const css = stylesheet()
     assert.match(css, /#joi-theme-portrait\s*\{[^}]*position: fixed;[^}]*pointer-events: none;/s)
@@ -248,47 +262,73 @@ test('fixed portrait follows hero root replacements and stays owned across navig
     restore.notifyMutation()
     restore.flushFrames()
     assert.equal(portrait.parentElement, replacement)
+    assert.equal(whale.parentElement, replacement)
+    assert.equal(tagline.parentElement, replacement)
     assert.equal(firstRoot.children.includes(portrait), false)
+    assert.equal(firstRoot.children.includes(whale), false)
+    assert.equal(firstRoot.children.includes(tagline), false)
 
     document.showConversation('active-session')
     restore.notifyMutation()
     restore.flushFrames()
     assert.equal(portrait.style.display, 'none')
+    assert.equal(whale.style.display, 'none')
+    assert.equal(tagline.style.display, 'none')
     assert.equal(portrait.parentElement, document.body)
+    assert.equal(whale.parentElement, document.body)
+    assert.equal(tagline.parentElement, document.body)
 
     const returnedHome = document.showHero('returned-home')
     restore.notifyMutation()
     restore.flushFrames()
     assert.equal(portrait.parentElement, returnedHome)
+    assert.equal(whale.parentElement, returnedHome)
+    assert.equal(tagline.parentElement, returnedHome)
     assert.equal(portrait.style.display, 'block')
+    assert.equal(whale.style.display, 'block')
+    assert.equal(tagline.style.display, 'block')
     const flowersSrc = portrait.src
 
     surfaces.setSuit('native')
     restore.flushFrames()
     assert.equal(portrait.style.display, 'none')
+    assert.equal(whale.style.display, 'none')
+    assert.equal(tagline.style.display, 'none')
     assert.equal(portrait.parentElement, document.body)
+    assert.equal(whale.parentElement, document.body)
+    assert.equal(tagline.parentElement, document.body)
 
     const nativeRoot = document.showHero('native-root-replaced')
     restore.notifyMutation()
     restore.flushFrames()
     assert.equal(portrait.parentElement, document.body)
+    assert.equal(whale.parentElement, document.body)
+    assert.equal(tagline.parentElement, document.body)
 
     surfaces.setSuit('library')
     restore.flushFrames()
     assert.equal(portrait.parentElement, nativeRoot)
+    assert.equal(whale.parentElement, nativeRoot)
+    assert.equal(tagline.parentElement, nativeRoot)
     assert.equal(portrait.style.display, 'block')
+    assert.equal(whale.style.display, 'block')
+    assert.equal(tagline.style.display, 'block')
     assert.notEqual(portrait.src, flowersSrc)
 
     surfaces.dispose()
     assert.equal(document.getElementById('joi-theme-portrait'), null)
+    assert.equal(document.getElementById('joi-theme-whale'), null)
+    assert.equal(document.getElementById('joi-theme-tagline'), null)
     assert.equal(nativeRoot.children.includes(portrait), false)
+    assert.equal(nativeRoot.children.includes(whale), false)
+    assert.equal(nativeRoot.children.includes(tagline), false)
   } finally {
     surfaces.dispose()
     restore()
   }
 })
 
-test('fixed portrait keeps the body fallback on hosts without an isolated hero root', () => {
+test('hero decorations keep the body fallback on hosts without an isolated hero root', () => {
   const restore = installBrowserGlobals()
   const document = restore.document
   document.showHero('legacy', false)
@@ -297,10 +337,20 @@ test('fixed portrait keeps the body fallback on hosts without an isolated hero r
   try {
     restore.flushFrames()
     const portrait = document.getElementById('joi-theme-portrait')
+    const whale = document.getElementById('joi-theme-whale')
+    const tagline = document.getElementById('joi-theme-tagline')
     assert.ok(portrait)
+    assert.ok(whale)
+    assert.ok(tagline)
     assert.equal(portrait.parentElement, document.body)
+    assert.equal(whale.parentElement, document.body)
+    assert.equal(tagline.parentElement, document.body)
     assert.equal(portrait.style.display, 'block')
     assert.equal(portrait.style.width, '540px')
+    assert.equal(whale.style.left, '528px')
+    assert.equal(whale.style.top, '138px')
+    assert.equal(tagline.style.left, '240px')
+    assert.equal(tagline.style.top, '626px')
   } finally {
     surfaces.dispose()
     restore()
