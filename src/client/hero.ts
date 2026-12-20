@@ -57,12 +57,16 @@ export function placeHero(nodes: HeroNodes, suit: Suit): HeroMetrics | undefined
   }
   const { headline, tr } = anchor
 
-  // Keep the fixed portrait inside the hero root's isolated stacking context.
-  // That lets the composer stack above it while the host's negative-z whale canvas
-  // remains above the root's opaque background. Older hosts have no phase root.
+  // 立绘、鲸鱼娘、标语都挂进 hero 根：hero 期根容器 isolation:isolate 会生成
+  // 独立层叠上下文；留在 body 的装饰（z-index:0）排在根之后，会盖住根内
+  // composer 的浮层（模型菜单 / 供应商面板）。立绘是 fixed，仍按视口坐标；
+  // 鲸鱼娘与标语是 absolute，坐标按挂载父节点换算（见 placeWhale / placeTagline）。
+  // 旧宿主没有 phase 根时回退到 body。
   const root = heroComposer()?.closest(SELECTORS.isolatedRoot)
   const mount = root ?? document.body
-  if (nodes.portrait.parentElement !== mount) mount.append(nodes.portrait)
+  for (const el of [nodes.portrait, nodes.whale, nodes.tagline]) {
+    if (el.parentElement !== mount) mount.append(el)
+  }
 
   for (const el of [nodes.portrait, nodes.whale, nodes.tagline]) el.style.display = 'block'
 
@@ -140,13 +144,15 @@ function placeWhale(nodes: HeroNodes, headline: Element, tr: DOMRect): {
   const fr = fish?.getBoundingClientRect()
   const spanLeft = fr !== undefined && fr.width > 0 ? Math.min(fr.left, tr.left) : tr.left
   const cx = (spanLeft + tr.right) / 2
-  // 节点是 absolute（文档坐标），rect 是视口坐标：写入时补上文档滚动量。
-  // 这个 app 是全屏应用壳，文档几乎永远滚在 0，所以数值上通常等值。
+  // 节点是 absolute，坐标相对挂载父节点（hero 根）而非视口；父节点 rect
+  // 已经包含布局偏移与页面滚动。旧宿主回退到 body 时该式同样成立。
+  const host = nodes.whale.parentElement ?? document.body
+  const hr = host.getBoundingClientRect()
   set(nodes.whale, 'width', `${wm.width}px`)
-  set(nodes.whale, 'left', `${Math.round(cx - wm.width / 2 + window.scrollX)}px`)
+  set(nodes.whale, 'left', `${Math.round(cx - wm.width / 2 - hr.left)}px`)
   // 爪尖落点 = 字顶 + 宽 × (clawLine − anchor)。anchor 小于 clawLine 才产生压入；
   // 反过来会把她抬到标题上方去，读成悬浮。
-  set(nodes.whale, 'top', `${Math.round(tr.top - wm.width * wm.anchor + window.scrollY)}px`)
+  set(nodes.whale, 'top', `${Math.round(tr.top - wm.width * wm.anchor - hr.top)}px`)
   return {
     clawOverlap: Math.round(wm.width * (wm.clawLine - wm.anchor)),
     centerOffset: Math.round(cx - (spanLeft + tr.right) / 2),
@@ -167,9 +173,11 @@ function placeTagline(nodes: HeroNodes): void {
     nodes.tagline.style.display = 'none'
     return
   }
-  set(nodes.tagline, 'left', `${Math.round(cr.left + window.scrollX)}px`)
+  const host = nodes.tagline.parentElement ?? document.body
+  const hr = host.getBoundingClientRect()
+  set(nodes.tagline, 'left', `${Math.round(cr.left - hr.left)}px`)
   set(nodes.tagline, 'width', `${Math.round(cr.width)}px`)
-  set(nodes.tagline, 'top', `${Math.round(cr.top - 24 + window.scrollY)}px`)
+  set(nodes.tagline, 'top', `${Math.round(cr.top - 24 - hr.top)}px`)
   set(nodes.tagline, 'display', 'block')
 }
 
@@ -227,10 +235,12 @@ export interface HeroMetrics {
  * @param nodes - hero 节点。
  */
 export function hideHero(nodes: HeroNodes): void {
-  for (const el of [nodes.portrait, nodes.whale, nodes.tagline]) el.style.display = 'none'
-  // Don't leave an owned decoration inside a conversation root after navigation
-  // or when native styling is selected. Surfaces can attach it to the next hero root.
-  if (nodes.portrait.parentElement !== document.body) document.body.append(nodes.portrait)
+  // 离开 hero 或切原生时把装饰收回 body，不要留在会话根里；
+  // 下次进入 hero 时 placeHero 会把三件套重新挂进新的根。
+  for (const el of [nodes.portrait, nodes.whale, nodes.tagline]) {
+    el.style.display = 'none'
+    if (el.parentElement !== document.body) document.body.append(el)
+  }
 }
 
 /**

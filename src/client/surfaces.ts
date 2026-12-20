@@ -165,8 +165,9 @@ export class Surfaces {
     whale.src = ASSETS.whaleLay
     const tagline = this.nodes.own('div', `${ID}-tagline`)
     // absolute 而非 fixed：标语锚在输入卡片上，要与内容同层（见 overlayRules 的说明）。
+    // z-index 1：低于输入栈(5)，高于立绘/鲸鱼娘(0)，避免进入 hero 根后压过菜单/浮层。
     tagline.style.cssText = 'position:absolute;pointer-events:none;text-align:center;'
-      + 'font-size:12px;color:var(--dsw-alias-label-tertiary);z-index:6'
+      + 'font-size:12px;color:var(--dsw-alias-label-tertiary);z-index:1'
     this.hero = { portrait, whale, tagline }
 
     // 底纹判据的参照色：bg-base 令牌算出来的值。display:none 不影响计算值，
