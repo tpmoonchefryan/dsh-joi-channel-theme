@@ -297,7 +297,7 @@ asserts all four quadrants against the same baseline (283 checks must pass).
 | Token overlay | per suit: 19-step neutral ramp + 44 semantic aliases + 9 syntax tokens, light & dark |
 | Character assets | Joi 2×2 ×2 suits · Zhouxin 2×2 · Whale Musume lying/standing · mini whales 1×3 |
 | Inlined assets | 10 WebP data URIs, 2.4 MB total, zero external requests (CSP-friendly) |
-| Compatibility | DeepSeek Harness web `0.1.7-rc.1` through `0.3.0-rc.2` (settings ride the Host `Config` schema plus the client `ctx.configForms` service; the declared DSH peer range covers the `0.1.7`, `0.2.x`, and `0.3.x` startup gates; incl. the `0.1.1-rc.2` four-layer brand split and `0.1.2-alpha` module-table compatibility) |
+| Compatibility | DeepSeek Harness web `0.1.7-rc.1` through `0.4.0-alpha.1` (settings ride the Host `Config` schema plus the client `ctx.configForms` service; `engines.dsh` covers the `0.1.7`, `0.2.x`, `0.3.x`, and `0.4.x` startup gates; incl. the `0.1.1-rc.2` four-layer brand split and `0.1.2-alpha` module-table compatibility) |
 | Deep dive | [Development doc](./docs/DEVELOPMENT.md) |
 
 <details>

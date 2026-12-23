@@ -1,7 +1,7 @@
 {
   "name": "dsh-joi-channel-theme",
-  "version": "0.2.3",
-  "description": "轴伊 Joi 双衣装主题（Joi-Flowers / Joi-Library）for DeepSeek Harness — unofficial, non-commercial fan theme plugin（0.2.3：修复新会话页鲸鱼娘遮挡模型供应商面板；0.2.2：兼容 DeepSeek Harness 0.3.0，换装行三列等分；0.2.0：新增仅作用于已有对话页的简约模式、可选 Q 版角色防遮挡，修复偏好恢复与保存；0.1.14：修复 macOS 桌面版底纹多层叠印并移除侧栏竖条）",
+  "version": "0.2.4",
+  "description": "轴伊 Joi 双衣装主题（Joi-Flowers / Joi-Library）for DeepSeek Harness — unofficial, non-commercial fan theme plugin（0.2.4：改用 engines.dsh 声明版本范围，兼容 DeepSeek Harness 0.4.0-alpha；0.2.3：修复新会话页鲸鱼娘遮挡模型供应商面板；0.2.2：兼容 DeepSeek Harness 0.3.0，换装行三列等分；0.2.0：新增仅作用于已有对话页的简约模式、可选 Q 版角色防遮挡，修复偏好恢复与保存；0.1.14：修复 macOS 桌面版底纹多层叠印并移除侧栏竖条）",
   "keywords": [
     "deepseek-harness",
     "dsh",
@@ -36,7 +36,8 @@
     "THIRD_PARTY_NOTICES.md"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=20",
+    "dsh": "^0.1.7-rc.1 || ^0.2.0-rc.1 || ^0.3.0-rc.1 || ^0.4.0-alpha.1"
   },
   "dsh": {
     "bundle": {
